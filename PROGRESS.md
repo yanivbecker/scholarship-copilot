@@ -1,7 +1,7 @@
 # Progress
 
 ## Current status
-**Phase 9 complete** (2026-11-27); waiting for the owner's review. Phase 10 (security review, hardening, optional cloud) is not started. Phase 7 complete and reviewed: overnight decisions approved, coaching relaxed to on-by-default (also when rules are unclear); drafting still needs confirmed "allowed" rules. Phase 8 is not approved and was not started. Owner pre-approved Phases 6 and 7, pyright in CI and extra shadcn components; not approved: TanStack Table (table built with plain React), Phase 8+.
+**Phase 9 complete** (2026-11-27); waiting for the owner's review. Phase 10 (security review, hardening, optional cloud) is not started. Phase 7 complete and reviewed: overnight decisions approved, coaching relaxed to on-by-default (also when rules are unclear); drafting still needs confirmed "allowed" rules. Phases 8 and 9 were approved and are complete. Not approved: TanStack Table (table built with plain React) and Phase 10.
 
 ## Completed
 - 2026-11-26: Phase 1 (requirements/clarification) and Phase 2 (architecture). Checkpoints 1 and 2 approved.
@@ -75,7 +75,7 @@
 - Resolved 2026-11-27: a real Tavily key had been typed into the tracked `api/.env.example`; the gitleaks hook blocked the commit, nothing reached git history (verified), and the key was moved to the git-ignored `api/.env`.
 - The extension has been tested in jsdom and by injecting its built script in Chrome; it has not been loaded as an installed extension (Playwright here can't load unpacked extensions).
 - The local API has no authentication: anything on this Mac that can reach 127.0.0.1:8000 can read it. Websites can't (no CORS). Planned for Phase 10.
-- The weekly search has only been tested against a fake search service (no Tavily key on this machine).
+- The app's weekly search has only been tested against a fake search service. A Tavily key is now in `api/.env`, but the app has not yet run a real search with it.
 - Coaching and drafting prompts have only been tested with a scripted AI; their quality with a real model is unknown until a key or Ollama is set up.
 - The production build warns that the JS bundle is over 500 kB; code-splitting by route would fix it (not done overnight).
 - Neither AI provider has been run against a real model yet (no Anthropic key or Ollama on the dev machine); both are tested with mocked HTTP.
